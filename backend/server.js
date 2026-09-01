@@ -10,8 +10,8 @@ dotenv.config();
 const PORT = process.env.PORT;
 
 // middelwear
-app.use(express.json());
 app.use(cors());
+app.use(express.json());
 
 //Route
 app.use("/todos", todosRouter);
