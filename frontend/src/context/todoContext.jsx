@@ -1,9 +1,12 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { createTodo, deleteTodo, fetchTodos, updateTodo } from "../api/todos";
+import { useAuth } from "./authContext";
 
 const TodoContext = createContext();
 
 export function TodoProvider({ children }) {
+  const { isLoggedIn } = useAuth();
+
   const [todos, setTodos] = useState([]);
   const [filter, setFilter] = useState("all");
   const [editingId, setEditingId] = useState(null);
@@ -11,12 +14,20 @@ export function TodoProvider({ children }) {
 
   //get todos
   useEffect(() => {
+    if (!isLoggedIn) {
+      return;
+    }
+
     async function getTodos() {
-      const todos = await fetchTodos();
-      setTodos(todos);
+      try {
+        const todos = await fetchTodos();
+        setTodos(todos);
+      } catch (error) {
+        console.error(error);
+      }
     }
     getTodos();
-  }, []);
+  }, [isLoggedIn]);
 
   //erstellen todo
   async function addTodo(title) {

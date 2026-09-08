@@ -1,21 +1,47 @@
-import TodoForm from "./components/TodoForm";
-import TodoList from "./components/TodoList";
-import TodoTabs from "./components/TodoTabs";
+import { Navigate, Route, Routes } from "react-router-dom";
+import ThemeToggle from "./components/ThemeToggle";
+import { useAuth } from "./context/authContext";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+import TodoPage from "./pages/TodoPage";
 
 function App() {
+  const { isLoggedIn } = useAuth();
+
   return (
-    <div className="min-h-screen bg-linear-to-br from-indigo-100 via-white to-purple-100 px-4 py-10">
-      <div className="mx-auto w-full max-w-md">
-        <h1 className="mb-6 text-center text-3xl font-bold text-slate-800">
-          Meine Todos
-        </h1>
-        <div className="rounded-2xl bg-white p-6 shadow-xl shadow-indigo-100">
-          <TodoForm />
-          <TodoTabs />
-          <TodoList />
-        </div>
-      </div>
-    </div>
+    <Routes>
+      <Route
+        path="/login"
+        element={
+          isLoggedIn ? (
+            <Navigate to="/" replace />
+          ) : (
+            <div>
+              <ThemeToggle />
+              <Login />
+            </div>
+          )
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          isLoggedIn ? (
+            <Navigate to="/" replace />
+          ) : (
+            <div>
+              <ThemeToggle />
+              <Register />
+            </div>
+          )
+        }
+      />
+      <Route
+        path="/"
+        element={isLoggedIn ? <TodoPage /> : <Navigate to="/login" replace />}
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

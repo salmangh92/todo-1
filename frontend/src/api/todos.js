@@ -1,38 +1,31 @@
-const BASE_URL = "http://localhost:5001/todos";
+import { BASE_URL, getAuthHeaders, handleResponse } from "./client";
 
-function handleResponse(res) {
-  if (!res.ok) {
-    throw new Error(`HTTP-Fehler: ${res.status}`);
-  }
-  return res.json();
-}
+const TODOS_URL = `${BASE_URL}/todos`;
 
-// Abbrufen alle todos
+// Alle todos abrufen
 export async function fetchTodos() {
-  const res = await fetch(BASE_URL);
+  const res = await fetch(TODOS_URL, {
+    headers: getAuthHeaders(),
+  });
   return handleResponse(res);
 }
 
-// Eine Todo erstellen
+// Todo erstellen
 export async function createTodo(title) {
-  const res = await fetch(BASE_URL, {
+  const res = await fetch(TODOS_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: getAuthHeaders(),
     body: JSON.stringify({ title }),
   });
 
   return handleResponse(res);
 }
 
-// Aktulisieren des todos
+// Todo aktulisieren
 export async function updateTodo(id, update) {
-  const res = await fetch(`${BASE_URL}/${id}`, {
+  const res = await fetch(`${TODOS_URL}/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: getAuthHeaders(),
     body: JSON.stringify(update),
   });
 
@@ -41,8 +34,9 @@ export async function updateTodo(id, update) {
 
 //Löschen des todos
 export async function deleteTodo(id) {
-  const res = await fetch(`${BASE_URL}/${id}`, {
+  const res = await fetch(`${TODOS_URL}/${id}`, {
     method: "DELETE",
+    headers: getAuthHeaders(),
   });
 
   return handleResponse(res);
